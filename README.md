@@ -27,6 +27,7 @@ chunk and its history. It supports t2v, i2v, and v2v conditioning in one model.
 
 - **2026-11-10** · BiWM added [MiniMax-H3 support](h3/README.md), starting with ProPE camera-control fine-tuning. We plan to release fine-tuned H3 weights in a future update.
 - [LynnReal-Omni](https://github.com/LynnReal-AI/LynnReal-Omni) uses the BiWM framework for autoregressive video generation.
+- [ArgsWorld](https://arxiv.org/abs/2611.28792) follows BiWM and Self Forcing in training its autoregressive 3D scene model on the student’s own rollouts.
 - [EvoWorld](https://arxiv.org/abs/2611.06748) builds on BiWM’s segment-autoregressive formulation to model how the world evolves outside the current field of view.
 - The survey [*Reading, Writing, Sharing, and Interacting with the World through Video*](https://arxiv.org/abs/2610.31668) features BiWM in its [timeline of selected milestones](https://vid-gen.github.io/video-world-model-survey/assets/timeline/).
 
