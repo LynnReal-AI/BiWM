@@ -21,6 +21,15 @@ autoregressive world model in two training stages:
 Unlike causal-attention pipelines, BiWM keeps full bidirectional attention inside each current
 chunk and its history. It supports t2v, i2v, and v2v conditioning in one model.
 
+<a id="news"></a>
+
+## 📢 News
+
+- **2026-11-10** · BiWM added [MiniMax-H3 support](h3/README.md), starting with ProPE camera-control fine-tuning. We plan to release fine-tuned H3 weights in a future update.
+- [LynnReal-Omni](https://github.com/LynnReal-AI/LynnReal-Omni) uses the BiWM framework for autoregressive video generation.
+- [EvoWorld](https://arxiv.org/abs/2611.06748) builds on BiWM’s segment-autoregressive formulation to model how the world evolves outside the current field of view.
+- The survey [*Reading, Writing, Sharing, and Interacting with the World through Video*](https://arxiv.org/abs/2610.31668) features BiWM in its [timeline of selected milestones](https://vid-gen.github.io/video-world-model-survey/assets/timeline/).
+
 ## Demo
 
 https://github.com/user-attachments/assets/e0f8de57-bc5e-4377-9db5-1dc581eacf03
