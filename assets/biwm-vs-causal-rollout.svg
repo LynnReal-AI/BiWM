@@ -1,98 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="699" viewBox="0 0 1140 699" role="img" aria-labelledby="title desc">
-<title id="title">BiWM versus a four-stage causal world model</title>
-<desc id="desc">BiWM uses two training stages. The minWM Causal Forcing pipeline uses four. Both generate one chunk at a time. BiWM recomputes features over visible history and the current chunk using bidirectional attention. The causal model reuses cached keys and values for history. Previously generated outputs stay fixed.</desc>
-<style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#14243a}.title{font-size:32px;font-weight:750}.section{font-size:20px;font-weight:720}.row{font-size:23px;font-weight:730}.sub{font-size:16px;fill:#485b74}.box{font-size:15px;font-weight:650}.index{font-size:14px;font-weight:750}.axis{font-size:14px;font-weight:650;fill:#4b5e76}.detail{font-size:17px;font-weight:720}text[fill]{fill:inherit}.row[fill='#075c55'],.index[fill='#075c55']{fill:#075c55}.row[fill='#3f4f6a'],.index[fill='#3f4f6a']{fill:#3f4f6a}</style>
-<rect x="0" y="0" width="1140" height="699" rx="20" fill="#f5f8fc" stroke="none"/>
-<rect x="36" y="31" width="8" height="53" rx="4" fill="#28a88d" stroke="none"/>
-<text x="59" y="55" class="title" >BiWM vs. causal world models</text>
-<text x="60" y="82" class="sub" >Two-stage training and two ways to reuse history during autoregressive inference</text>
-<path d="M 36 101 H 1104" stroke="#d8e3ef"/>
-<text x="39" y="130" class="section" >Training from a pretrained bidirectional backbone</text>
-<text x="62" y="179" class="row" fill="#075c55">BiWM</text>
-<text x="62" y="203" class="sub" >2 stages</text>
-<rect x="236" y="157" width="190" height="60" rx="10" fill="#e4f6f1" stroke="#a7dbce"/>
-<text x="255" y="180" class="index" fill="#075c55">1</text>
-<text x="279" y="181" class="box" >Camera-control</text>
-<text x="279" y="202" class="box" >fine-tuning</text>
-<path d="M 431 187 h 20 m -6 -5 6 5 -6 5" fill="none" stroke="#65748a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="157" width="190" height="60" rx="10" fill="#e4f6f1" stroke="#a7dbce"/>
-<text x="475" y="180" class="index" fill="#075c55">2</text>
-<text x="499" y="181" class="box" >Few-step DMD</text>
-<text x="499" y="202" class="box" >distillation</text>
-<text x="62" y="260" class="row" fill="#3f4f6a">minWM</text>
-<text x="62" y="284" class="sub" >4 stages</text>
-<rect x="236" y="238" width="190" height="60" rx="10" fill="#eef2f8" stroke="#ccd6e4"/>
-<text x="255" y="261" class="index" fill="#3f4f6a">1</text>
-<text x="279" y="262" class="box" >Camera-control</text>
-<text x="279" y="283" class="box" >fine-tuning</text>
-<path d="M 431 268 h 20 m -6 -5 6 5 -6 5" fill="none" stroke="#65748a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="238" width="190" height="60" rx="10" fill="#eef2f8" stroke="#ccd6e4"/>
-<text x="475" y="261" class="index" fill="#3f4f6a">2</text>
-<text x="499" y="262" class="box" >Causal AR</text>
-<text x="499" y="283" class="box" >diffusion training</text>
-<path d="M 651 268 h 20 m -6 -5 6 5 -6 5" fill="none" stroke="#65748a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="676" y="238" width="190" height="60" rx="10" fill="#eef2f8" stroke="#ccd6e4"/>
-<text x="695" y="261" class="index" fill="#3f4f6a">3</text>
-<text x="719" y="262" class="box" >Causal ODE /</text>
-<text x="719" y="283" class="box" >consistency init.</text>
-<path d="M 871 268 h 20 m -6 -5 6 5 -6 5" fill="none" stroke="#65748a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="896" y="238" width="190" height="60" rx="10" fill="#eef2f8" stroke="#ccd6e4"/>
-<text x="915" y="261" class="index" fill="#3f4f6a">4</text>
-<text x="939" y="262" class="box" >Asymmetric</text>
-<text x="939" y="283" class="box" >DMD distillation</text>
-<text x="39" y="348" class="section" >Inference at chunk t</text>
-<text x="249" y="348" class="sub" >Both methods generate one new chunk at a time.</text>
-<rect x="36" y="377" width="529" height="257" rx="16" fill="#fff" stroke="#d9e2ed"/>
-<rect x="54" y="396" width="5" height="49" rx="2" fill="#28a88d" stroke="none"/>
-<text x="71" y="416" class="row" fill="#075c55">BiWM</text>
-<text x="71" y="441" class="sub" >Refresh history representations</text>
-<text x="120" y="452" class="axis" >Key chunk →</text>
-<text x="73" y="592" class="axis" transform="rotate(-90 73 592)">Query ↓</text>
-<text x="94" y="509" class="axis" text-anchor="end">H1</text>
-<rect x="104" y="487" width="32" height="32" rx="5" fill="#ade0d4" stroke="none"/>
-<rect x="142" y="487" width="32" height="32" rx="5" fill="#ade0d4" stroke="none"/>
-<rect x="180" y="487" width="32" height="32" rx="5" fill="#28a88d" stroke="none"/>
-<text x="94" y="547" class="axis" text-anchor="end">H2</text>
-<rect x="104" y="525" width="32" height="32" rx="5" fill="#ade0d4" stroke="none"/>
-<rect x="142" y="525" width="32" height="32" rx="5" fill="#ade0d4" stroke="none"/>
-<rect x="180" y="525" width="32" height="32" rx="5" fill="#28a88d" stroke="none"/>
-<text x="94" y="585" class="axis" text-anchor="end">X</text>
-<rect x="104" y="563" width="32" height="32" rx="5" fill="#28a88d" stroke="none"/>
-<rect x="142" y="563" width="32" height="32" rx="5" fill="#28a88d" stroke="none"/>
-<rect x="180" y="563" width="32" height="32" rx="5" fill="#28a88d" stroke="none"/>
-<text x="120" y="478" class="axis" text-anchor="middle">H1</text>
-<text x="158" y="478" class="axis" text-anchor="middle">H2</text>
-<text x="196" y="478" class="axis" text-anchor="middle">X</text>
-<text x="249" y="486" class="detail" >Joint attention over the window</text>
-<text x="249" y="517" class="sub" >Recompute features for visible history</text>
-<text x="249" y="542" class="sub" >together with the current chunk.</text>
-<text x="249" y="567" class="sub" >Keep past output latents fixed.</text>
-<text x="249" y="603" class="axis" >More window recomputation</text>
-<rect x="575" y="377" width="529" height="257" rx="16" fill="#fff" stroke="#d9e2ed"/>
-<rect x="593" y="396" width="5" height="49" rx="2" fill="#657fab" stroke="none"/>
-<text x="610" y="416" class="row" fill="#3f4f6a">Causal rollout</text>
-<text x="610" y="441" class="sub" >Reuse frozen history KV</text>
-<text x="659" y="452" class="axis" >Key chunk →</text>
-<text x="612" y="592" class="axis" transform="rotate(-90 612 592)">Query ↓</text>
-<text x="633" y="509" class="axis" text-anchor="end">H1</text>
-<rect x="643" y="487" width="32" height="32" rx="5" fill="#c2cfe2" stroke="none"/>
-<rect x="681" y="487" width="32" height="32" rx="5" fill="#f5f7fb" stroke="#d6dfeb"/>
-<rect x="719" y="487" width="32" height="32" rx="5" fill="#f5f7fb" stroke="#d6dfeb"/>
-<text x="633" y="547" class="axis" text-anchor="end">H2</text>
-<rect x="643" y="525" width="32" height="32" rx="5" fill="#c2cfe2" stroke="none"/>
-<rect x="681" y="525" width="32" height="32" rx="5" fill="#c2cfe2" stroke="none"/>
-<rect x="719" y="525" width="32" height="32" rx="5" fill="#f5f7fb" stroke="#d6dfeb"/>
-<text x="633" y="585" class="axis" text-anchor="end">X</text>
-<rect x="643" y="563" width="32" height="32" rx="5" fill="#657fab" stroke="none"/>
-<rect x="681" y="563" width="32" height="32" rx="5" fill="#657fab" stroke="none"/>
-<rect x="719" y="563" width="32" height="32" rx="5" fill="#657fab" stroke="none"/>
-<text x="659" y="478" class="axis" text-anchor="middle">H1</text>
-<text x="697" y="478" class="axis" text-anchor="middle">H2</text>
-<text x="735" y="478" class="axis" text-anchor="middle">X</text>
-<text x="788" y="486" class="detail" >Causal attention across chunks</text>
-<text x="788" y="517" class="sub" >Read past keys and values from the cache.</text>
-<text x="788" y="542" class="sub" >Compute the current chunk and append</text>
-<text x="788" y="567" class="sub" >its keys and values for the next step.</text>
-<text x="788" y="603" class="axis" >Less history recomputation</text>
-<text x="39" y="669" class="sub" >H1, H2 = retained history chunks     ·     X = current chunk     ·     Filled cells = allowed attention at chunk level</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="548" viewBox="0 0 1080 548" role="img" aria-labelledby="title description">
+<title id="title">BiWM and minWM: training and causal chunk-by-chunk inference</title>
+<desc id="description">BiWM uses two training stages, and the minWM Causal Forcing pipeline uses four. Both models generate one new chunk at a time. During denoising, BiWM recomputes visible history features with access to the current chunk. minWM reuses fixed historical keys and values, so current chunk features cannot update history. Neither method uses an ungenerated future chunk or revises past outputs.</desc>
+<defs>
+  <marker id="gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#687385"/></marker>
+  <marker id="teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#007d6e"/></marker>
+</defs>
+<style>
+  text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#171e29}
+  .h{font-size:28px;font-weight:730}.sub{font-size:17px;fill:#48566a}.model{font-size:19px;font-weight:730}
+  .meta{font-size:14px;fill:#48566a}.box{font-size:15px;font-weight:650}.num{font-size:13px;font-weight:750;fill:#007d6e}
+  .lead{font-size:17px;font-weight:700}.green{fill:#006d60}.note{font-size:15px;fill:#48566a}
+  .stage{fill:#f2f5f8;stroke:#dbe3ec}.stageBio{fill:#edf8f5;stroke:#addcd2}
+  .flow{fill:none;stroke:#687385;stroke-width:1.8;marker-end:url(#gray)}.feedback{fill:none;stroke:#007d6e;stroke-width:2.8;marker-end:url(#teal)}
+</style>
+<rect x=".5" y=".5" width="1079" height="547" rx="14" fill="#fff" stroke="#dbe3ec"/>
+<text x="35" y="47" class="h">Training pipelines</text>
+<text x="35" y="72" class="sub">Both start from a pretrained bidirectional video model.</text>
+<text x="35" y="119" class="model green">BiWM</text>
+<text x="35" y="140" class="meta">2 stages</text>
+<rect x="220" y="94" width="171" height="54" rx="8" class="stageBio"/>
+<rect x="427" y="94" width="171" height="54" rx="8" class="stageBio"/>
+<text x="234" y="125" class="num">1</text><text x="254" y="116" class="box">Camera-control<tspan x="254" dy="18">fine-tuning</tspan></text>
+<text x="441" y="125" class="num">2</text><text x="461" y="116" class="box">Few-step DMD<tspan x="461" dy="18">distillation</tspan></text>
+<path d="M399 121H417" class="flow"/>
+<text x="35" y="187" class="model">minWM</text>
+<text x="35" y="208" class="meta">Causal Forcing · 4 stages</text>
+<rect x="220" y="162" width="171" height="54" rx="8" class="stage"/>
+<rect x="427" y="162" width="171" height="54" rx="8" class="stage"/>
+<rect x="634" y="162" width="171" height="54" rx="8" class="stage"/>
+<rect x="841" y="162" width="171" height="54" rx="8" class="stage"/>
+<text x="234" y="193" class="meta">1</text><text x="254" y="184" class="box">Camera-control<tspan x="254" dy="18">fine-tuning</tspan></text>
+<text x="441" y="193" class="meta">2</text><text x="461" y="184" class="box">Causal AR<tspan x="461" dy="18">diffusion training</tspan></text>
+<text x="648" y="193" class="meta">3</text><text x="668" y="184" class="box">Causal ODE /<tspan x="668" dy="18">consistency init.</tspan></text>
+<text x="855" y="193" class="meta">4</text><text x="875" y="184" class="box">Asymmetric<tspan x="875" dy="18">DMD distillation</tspan></text>
+<path d="M399 189H417 M606 189H624 M813 189H831" class="flow"/>
+<path d="M35 242H1045" stroke="#dbe3ec"/>
+<text x="35" y="282" class="h">Causal autoregressive inference</text>
+<text x="35" y="308" class="sub">Both denoise one current chunk at a time. Future chunks are unavailable.</text>
+<path d="M540 337V481" stroke="#dbe3ec"/>
+<text x="35" y="352" class="model green">BiWM</text>
+<text x="560" y="352" class="model">minWM</text>
+<rect x="35" y="371" width="179" height="72" rx="9" class="stageBio"/>
+<rect x="335" y="371" width="169" height="72" rx="9" class="stage"/>
+<rect x="560" y="371" width="179" height="72" rx="9" class="stage"/>
+<rect x="860" y="371" width="169" height="72" rx="9" class="stage"/>
+<text x="124.5" y="401" text-anchor="middle" class="box">Visible history</text>
+<text x="124.5" y="423" text-anchor="middle" class="meta green">Features recomputed</text>
+<text x="419.5" y="401" text-anchor="middle" class="box">Current chunk</text>
+<text x="419.5" y="423" text-anchor="middle" class="meta">Being denoised</text>
+<text x="649.5" y="401" text-anchor="middle" class="box">Visible history</text>
+<text x="649.5" y="423" text-anchor="middle" class="meta">Cached KV reused</text>
+<text x="944.5" y="401" text-anchor="middle" class="box">Current chunk</text>
+<text x="944.5" y="423" text-anchor="middle" class="meta">Being denoised</text>
+<path d="M226 393H322" class="flow"/>
+<path d="M322 421H226" class="feedback"/>
+<path d="M751 393H847" class="flow"/>
+<text x="35" y="476" class="lead green">History features read the current chunk.</text>
+<text x="560" y="476" class="lead">History KV stays fixed.</text>
+<path d="M35 497H1045" stroke="#dbe3ec"/>
+<text x="35" y="523" class="note">Arrows show information flow during denoising. Previously generated outputs stay fixed in both methods.</text>
 </svg>
