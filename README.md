@@ -21,6 +21,13 @@ autoregressive world model in two training stages:
 Unlike causal-attention pipelines, BiWM keeps full bidirectional attention inside each current
 chunk and its history. It supports t2v, i2v, and v2v conditioning in one model.
 
+## Pipeline overview
+
+[![BiWM paper Figure 1: two-stage training pipeline](https://arxiv.org/html/2606.10135v4/figures/overview.png)](https://arxiv.org/html/2606.10135v4#S0.F1)
+
+1. **Camera-control fine-tuning.** Adapt a pretrained bidirectional video diffusion model to respond to camera actions.
+2. **Few-step DMD.** Distill the camera-conditioned teacher into a student that generates one chunk at a time, retaining bidirectional attention over the current chunk and its visible history.
+
 ![BiWM and minWM training stages and chunk-level inference attention](assets/biwm-vs-causal-rollout.svg)
 
 **Training and inference.** The main BiWM recipe keeps the pretrained bidirectional attention and reaches few-step autoregressive generation in two training stages. The [minWM Causal Forcing pipeline](https://arxiv.org/abs/2605.30263) uses four. Both generate one new chunk at a time. BiWM keeps past output latents fixed and jointly re-encodes the visible history and the current chunk. minWM’s causal rollout reuses the cached keys and values of past chunks. The [MiniMax-H3 adaptation](h3/README.md) uses a separate three-stage recipe.
