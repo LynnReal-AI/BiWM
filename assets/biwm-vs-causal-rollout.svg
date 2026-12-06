@@ -18,7 +18,7 @@
 <path d="M540 328V526" stroke="#dce4f0"/>
 <text x="34" y="351" class="model purple" text-anchor="start">BiWM</text>
 <text x="163" y="374" class="axis" text-anchor="middle">Key chunk →</text>
-<text x="41" y="470" class="axis" text-anchor="start">Query ↓</text>
+<text x="34" y="374" class="axis" text-anchor="start">Query ↓</text>
 <text x="124" y="398" class="axis" text-anchor="middle">H₁</text>
 <text x="95" y="430" class="axis" text-anchor="end">H₁</text>
 <rect x="107" y="407" width="34" height="34" rx="5" fill="#dce9fd" stroke="#b8cdf1"/>
@@ -38,7 +38,7 @@
 <text x="263" y="460" class="copy" text-anchor="start">Recompute visible history features</text>
 <text x="263" y="486" class="copy" text-anchor="start">while denoising the current chunk.</text><text x="564" y="351" class="model" text-anchor="start">minWM</text>
 <text x="693" y="374" class="axis" text-anchor="middle">Key chunk →</text>
-<text x="571" y="470" class="axis" text-anchor="start">Query ↓</text>
+<text x="564" y="374" class="axis" text-anchor="start">Query ↓</text>
 <text x="654" y="398" class="axis" text-anchor="middle">H₁</text>
 <text x="625" y="430" class="axis" text-anchor="end">H₁</text>
 <rect x="637" y="407" width="34" height="34" rx="5" fill="#edf0f5" stroke="#dce4f0"/>
@@ -58,7 +58,7 @@
 <rect x="717" y="487" width="34" height="34" rx="5" fill="#dce9fd" stroke="#b8cdf1"/>
 <text x="793" y="425" class="detail" text-anchor="start">History KV stays fixed</text>
 <text x="793" y="460" class="copy" text-anchor="start">The current chunk reads cached KV.</text>
-<text x="793" y="486" class="copy" text-anchor="start">History cannot read the current chunk.</text>
+<text x="793" y="486" class="copy" text-anchor="start">History cannot read it.</text>
 <path d="M34 550H1046" stroke="#dce4f0"/>
 <rect x="34" y="570" width="13" height="13" rx="3" fill="#dce9fd" stroke="#b8cdf1"/><text x="55" y="581" class="small" text-anchor="start">Computed now</text>
 <rect x="199" y="570" width="13" height="13" rx="3" fill="#c8b9f2" stroke="#9f88d8"/><text x="220" y="581" class="small" text-anchor="start">History reads current chunk</text>
