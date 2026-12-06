@@ -19,6 +19,15 @@ BiWM 是一个极简的 Video World Model 训练框架：将预训练双向视�
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-7C3AED?style=for-the-badge" alt="License"></a>
 </p>
 
+<a id="最新动态"></a>
+
+## 📢 最新动态
+
+- **2026-11-10** · BiWM 新增 [MiniMax-H3 支持](h3/README.md)，首批开放基于 ProPE 的相机控制微调，后续计划发布 H3 微调权重。
+- [LynnReal-Omni](https://github.com/LynnReal-AI/LynnReal-Omni) 采用 BiWM 框架进行自回归视频生成。
+- [EvoWorld](https://arxiv.org/abs/2611.06748) 在 BiWM 的分段自回归建模方式上开展研究，探索当前视野之外的世界演化。
+- 综述 [*Reading, Writing, Sharing, and Interacting with the World through Video*](https://arxiv.org/abs/2610.31668) 将 BiWM 收录进其[领域里程碑时间线](https://vid-gen.github.io/video-world-model-survey/assets/timeline/)。
+
 ## Demo
 
 https://github.com/user-attachments/assets/e0f8de57-bc5e-4377-9db5-1dc581eacf03
