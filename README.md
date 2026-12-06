@@ -18,8 +18,8 @@ autoregressive world model in two training stages:
 1. **Camera-control fine-tuning** with 81 discrete camera actions.
 2. **Few-step DMD distillation** for chunk-by-chunk autoregressive generation.
 
-Unlike causal-attention pipelines, BiWM keeps full bidirectional attention inside each current
-chunk and its history. It supports t2v, i2v, and v2v conditioning in one model.
+BiWM generates video causally, one chunk at a time, with bidirectional attention
+over the current chunk and its visible history. It supports t2v, i2v, and v2v conditioning.
 
 ## Pipeline overview
 
@@ -30,7 +30,7 @@ chunk and its history. It supports t2v, i2v, and v2v conditioning in one model.
 
 ![BiWM and minWM training stages and chunk-level inference attention](assets/biwm-vs-causal-rollout.svg)
 
-**Training and inference.** The main BiWM recipe keeps the pretrained bidirectional attention and reaches few-step autoregressive generation in two training stages. The [minWM Causal Forcing pipeline](https://arxiv.org/abs/2605.30263) uses four. Both generate one new chunk at a time. BiWM keeps past output latents fixed and jointly re-encodes the visible history and the current chunk. minWM’s causal rollout reuses the cached keys and values of past chunks. The [MiniMax-H3 adaptation](h3/README.md) uses a separate three-stage recipe.
+**Both methods roll out causally, one chunk at a time.** While denoising the current chunk, BiWM lets visible history tokens attend to it and recomputes their hidden features. The [minWM Causal Forcing pipeline](https://arxiv.org/abs/2605.30263) reuses fixed history keys and values. Previously generated latents and frames stay fixed in both methods. The figure compares the main two-stage BiWM recipe with the four-stage minWM pipeline. The [MiniMax-H3 adaptation](h3/README.md) uses a separate three-stage recipe.
 
 <a id="news"></a>
 
