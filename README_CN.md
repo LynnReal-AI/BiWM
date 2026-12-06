@@ -9,7 +9,7 @@ BiWM 是一个极简的 Video World Model 训练框架：将预训练双向视�
 1. Stage 1：相机控制微调，支持 81 类离散相机动作。
 2. Stage 2：少步 DMD 蒸馏，实现逐块自回归生成。
 
-模型在当前块与历史块内保留完整双向注意力，并统一支持 T2V、I2V 和 V2V 条件。
+BiWM 按时间顺序逐块进行因果自回归生成，并在当前块与可见历史之间使用双向注意力。模型统一支持 T2V、I2V 和 V2V 条件。
 
 <p align="center">
   <a href="https://arxiv.org/abs/2606.10135"><img src="https://img.shields.io/badge/arXiv-2606.10135-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
@@ -28,7 +28,7 @@ BiWM 是一个极简的 Video World Model 训练框架：将预训练双向视�
 
 ![BiWM 与 minWM 的训练阶段和逐块推理注意力对比](assets/biwm-vs-causal-rollout.svg)
 
-**训练与推理对比。** BiWM 主流程保留预训练骨干的双向注意力，用两阶段实现少步自回归生成。[minWM 的 Causal Forcing 流程](https://arxiv.org/abs/2605.30263)采用四阶段。两者都逐块生成。BiWM 保持已生成的潜变量不变，对可见历史和当前块做联合编码。minWM 的因果推理复用历史块的 KV 缓存。[MiniMax-H3 适配](h3/README.md)采用独立的三阶段流程。
+**两者都按时间顺序逐块进行因果自回归生成。** 去噪当前块时，BiWM 让可见历史 token 关注当前块，并重算历史的中间特征。[minWM 的 Causal Forcing 流程](https://arxiv.org/abs/2605.30263)复用固定的历史 KV。两者已经生成的潜变量和输出帧都保持不变。图中对比的是 BiWM 的两阶段主流程和 minWM 的四阶段流程。[MiniMax-H3 适配](h3/README.md)采用独立的三阶段流程。
 
 <a id="最新动态"></a>
 
