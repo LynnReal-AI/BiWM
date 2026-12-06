@@ -33,7 +33,9 @@
 <text x="441" y="193" class="meta">2</text><text x="461" y="184" class="box">Causal AR<tspan x="461" dy="18">diffusion training</tspan></text>
 <text x="648" y="193" class="meta">3</text><text x="668" y="184" class="box">Causal ODE /<tspan x="668" dy="18">consistency init.</tspan></text>
 <text x="855" y="193" class="meta">4</text><text x="875" y="184" class="box">Asymmetric<tspan x="875" dy="18">DMD distillation</tspan></text>
-<path d="M399 189H417 M606 189H624 M813 189H831" class="flow"/>
+<path d="M399 189H417" class="flow"/>
+<path d="M606 189H624" class="flow"/>
+<path d="M813 189H831" class="flow"/>
 <path d="M35 242H1045" stroke="#dbe3ec"/>
 <text x="35" y="282" class="h">Causal autoregressive inference</text>
 <text x="35" y="308" class="sub">Both denoise one current chunk at a time. Future chunks are unavailable.</text>
@@ -54,7 +56,7 @@
 <text x="944.5" y="423" text-anchor="middle" class="meta">Being denoised</text>
 <path d="M226 393H322" class="flow"/>
 <path d="M322 421H226" class="feedback"/>
-<path d="M751 393H847" class="flow"/>
+<path d="M751 407H847" class="flow"/>
 <text x="35" y="476" class="lead green">History features read the current chunk.</text>
 <text x="560" y="476" class="lead">History KV stays fixed.</text>
 <path d="M35 497H1045" stroke="#dbe3ec"/>
