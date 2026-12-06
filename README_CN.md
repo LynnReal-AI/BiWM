@@ -19,6 +19,13 @@ BiWM 是一个极简的 Video World Model 训练框架：将预训练双向视�
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-7C3AED?style=for-the-badge" alt="License"></a>
 </p>
 
+## 整体流程
+
+[![BiWM 论文图 1：两阶段训练流程](https://arxiv.org/html/2606.10135v4/figures/overview.png)](https://arxiv.org/html/2606.10135v4#S0.F1)
+
+1. **相机控制微调。** 在预训练双向视频扩散模型上加入相机动作控制。
+2. **少步 DMD 蒸馏。** 将相机条件教师蒸馏为逐块生成的学生模型，保留当前块与可见历史之间的双向注意力。
+
 ![BiWM 与 minWM 的训练阶段和逐块推理注意力对比](assets/biwm-vs-causal-rollout.svg)
 
 **训练与推理对比。** BiWM 主流程保留预训练骨干的双向注意力，用两阶段实现少步自回归生成。[minWM 的 Causal Forcing 流程](https://arxiv.org/abs/2605.30263)采用四阶段。两者都逐块生成。BiWM 保持已生成的潜变量不变，对可见历史和当前块做联合编码。minWM 的因果推理复用历史块的 KV 缓存。[MiniMax-H3 适配](h3/README.md)采用独立的三阶段流程。
